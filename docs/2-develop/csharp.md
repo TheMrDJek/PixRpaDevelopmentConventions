@@ -288,7 +288,7 @@ string sampleJson = $$"""
 Console.WriteLine(sampleJson);
 ```
 
-Для JSON с произвольными строками используйте сериализацию, чтобы кавычки и управляющие символы экранировались по правилам JSON. См. [интерполированные raw-строки](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated#interpolated-raw-string-literals).
+Для JSON с произвольными строками используйте сериализацию, чтобы кавычки и управляющие символы экранировались по правилам JSON. Выражения для свойств активностей с одним, двумя и тремя знаками `$` приведены в [справке о строковых литералах](string.md#дословные-и-необработанные-строковые-литералы). См. [интерполированные raw-строки](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated#interpolated-raw-string-literals).
 
 ### Проверить структуру массива или списка
 
