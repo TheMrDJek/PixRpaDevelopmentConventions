@@ -1,5 +1,9 @@
 # Соглашения и практики разработки роботов PIX RPA
 
+> **⚠️ Условия использования (License)**
+> При использовании, копировании или распространении материалов из этого репозитория **обязательна активная ссылка** на оригинал: 
+> [https://github.com/TheMrDjek/PixRpaDevelopmentConventions](https://github.com/TheMrDjek/PixRpaDevelopmentConventions)
+
 > [!WARNING]
 > **Версия 2 в разработке.** Продолжается вычитка, правила и примеры могут измениться.
 > Для работы используйте [текущую опубликованную версию](https://github.com/TheMrDJek/PixRpaDevelopmentConventions/tree/master).
