@@ -26,7 +26,10 @@ def anchors(path):
 def main():
     os.chdir(ROOT)
     broken = []
-    for path in glob.glob("**/*.md", recursive=True):
+    paths = glob.glob("**/*.md", recursive=True)
+    for directory in (".agents/skills", ".github"):
+        paths.extend(glob.glob(f"{directory}/**/*.md", recursive=True))
+    for path in paths:
         text = re.sub(r"```.*?```", "", open(path, encoding="utf-8").read(), flags=re.S)
         text = re.sub(r"`[^`\n]*`", "", text)  # примеры в инлайн-коде
         for m in re.finditer(r"\]\(([^)\s]+)\)", text):
