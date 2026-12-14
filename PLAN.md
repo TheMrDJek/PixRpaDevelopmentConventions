@@ -2,9 +2,8 @@
 
 ## Где остановились
 
-Ветка `review/v2`. Этап 1, блок 3. Продолжить с FILE-01 в [file.md](docs/2-develop/file.md).
-Следующее действие автора — вычитать FILE-01 и проверить, нет ли повторов с FILE-04 и FILE-05.
-Перед переходом к следующему правилу обсудить замечания автора.
+Ветка `review/v2`. Этап 1, блок 3. Продолжить с [csharp.md](docs/2-develop/csharp.md).
+Сначала вычитать раздел [«Как переносить примеры в Studio»](docs/2-develop/csharp.md#как-переносить-примеры-в-studio).
 
 В блоке 3 автору также осталось проверить CODE-05 и раздел об условиях.
 
@@ -48,8 +47,8 @@
   > К STRING-02: при разборе именованных шаблонов {RobotName} и {ErrorMessage} из ревью «Синхронизация данных из форм регистрации в реестр подрядчиков», п. 10, сверить буквальную замену и экранирование значений для HTML.
 - [x] [linq.md](docs/2-develop/linq.md)
   > Для новых скриншотов LINQ-01 снять сбор адресатов через цикл с условиями и через одно «Присвоить значение» с LINQ. Показать одинаковый список `recipients` на данных с пустой ячейкой, пробелами и повтором.
-- [~] [file.md](docs/2-develop/file.md) — FILE-01 подготовлен к вычитке.
-  > FILE-03 разделить по трем формам: короткое правило «копируйте файл перед чтением», справка о занятых файлах, пример кода в pix-templates. На FILE-03 ссылается PROJECT-02
+- [x] [file.md](docs/2-develop/file.md)
+  > FILE-03 и справка о занятых файлах разделены. Пример скрипта копирования, чтения и очистки остаётся для pix-templates.
 - [ ] [csharp.md](docs/2-develop/csharp.md) — сверить справочник с примерами из правил и проверить их в Studio.
 
 ### Блок 4. Ошибки и данные
@@ -74,6 +73,7 @@
 - [ ] [integration.md](docs/3-integrations/integration.md)
 - [ ] [mail.md](docs/3-integrations/mail.md)
 - [ ] [excel.md](docs/3-integrations/excel.md)
+  > При вычитке [EXCEL-02](docs/3-integrations/excel.md#excel-02-читайте-и-записывайте-данные-блоками) проверить пример обработки порциями. В EXCEL-01 и EXCEL-04 уточнить границы запрета Interop и запуска приложения Excel.
 
 ### Блок 7. PIX Master
 
@@ -100,7 +100,7 @@
 - [ ] **2.7.** `СКРИН`: скриншоты вместо C#-вставок. Правила в [CONTRIBUTING](CONTRIBUTING.md#примеры-скриншоты-из-pix-studio), SQL, шаблоны строк и сигнатуры .NET могут остаться кодом. Ниже разделы в порядке чтения новыми коллегами:
   - [ ] [error.md](docs/2-develop/error.md)
   - [ ] [loop.md](docs/2-develop/loop.md)
-  - [ ] [file.md](docs/2-develop/file.md)
+  - [x] [file.md](docs/2-develop/file.md) — по решению автора оставили текстовые примеры без скриншотов.
   - [ ] [condition.md](docs/2-develop/condition.md) и [csharp.md](docs/2-develop/csharp.md): [примеры для съёмки](#скриншоты)
   - [ ] [ui.md](docs/2-develop/ui.md)
   - [ ] [linq.md](docs/2-develop/linq.md)
@@ -194,6 +194,7 @@
 - [ ] `PIX` [QUEUE-10](docs/3-integrations/queue.md#queue-10-используйте-единую-шкалу-приоритетов): в правиле приоритеты 1–10, в PIX Master Низкий / Средний / Высокий
 - [ ] `PIX` [QUEUE-11](docs/3-integrations/queue.md#queue-11-отмечайте-в-элементе-очереди-выполненные-необратимые-шаги): какой активностью робот пишет метку в элемент
 - [ ] `PIX` [INTEGRATION-05](docs/3-integrations/integration.md#integration-05-выполняйте-http-запросы-через-httpclient) и [INTEGRATION-03](docs/3-integrations/integration.md#integration-03-создавайте-httpclient-один-раз-на-запуск-робота): есть ли HTTP-активности и переиспользуют ли они соединения; можно ли хранить `HttpClient` в переменной `main.pix` и передавать в скрипты входным параметром
+- [ ] `PIX` [EXCEL-02](docs/3-integrations/excel.md#excel-02-читайте-и-записывайте-данные-блоками) — в Studio 3.2.1 проверить «Считать диапазон в цикле» и «Дописать диапазон» из Office.Excel OpenXML на 12 300 заявках. Сверить заголовки, остаток, дубли, даты, суммы и ведущие нули. Сравнить время и пиковую память с NPOI и ExcelDataReader.
 - [ ] `PIX` [EXCEL-01](docs/3-integrations/excel.md#excel-01-не-используйте-excel-interop-и-com): названия активностей, которые работают с Excel без запуска приложения
 - [ ] `PIX` [MASTER-05](docs/4-master/master.md#master-05-выбирайте-тип-триггера-по-характеру-процесса): какие типы триггеров есть (расписание, событие, очередь)
 - [ ] `PIX` [master.md](docs/4-master/master.md): есть ли в мастере папки, теги и группы для роботов, ассетов, машин
@@ -278,7 +279,7 @@
   > Закрыто: плашка снята после прохода автора
 - [x] `🚧` [condition.md](docs/2-develop/condition.md): примеры есть, скриншоты в очереди `СКРИН`
 - [x] `🚧` [loop.md](docs/2-develop/loop.md): плашки LOOP-01 и LOOP-04 сняты после вычитки, в обоих правилах есть примеры
-- [ ] `🚧` [file.md](docs/2-develop/file.md): FILE-03
+- [x] `🚧` [file.md](docs/2-develop/file.md) — плашка FILE-03 снята после разделения правила и справки.
 - [ ] `🚧` [error.md](docs/2-develop/error.md): ERROR-05
 - [ ] `🚧` [log.md](docs/2-develop/log.md): LOG-04, LOG-05
 - [ ] `🚧` [ui.md](docs/2-develop/ui.md): весь раздел
